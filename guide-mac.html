@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac 설치 안내 · 다우메신저 테마</title>
+<!-- Mac 에서 「다우메신저 테마」 앱을 처음 열 때의 안내. 이 파일 하나를 세 군데에서 쓴다:
+     ① 라이브러리 화면의 「Mac 설치 방법」 창 (app.js 가 #gcss 와 #guide 를 가져다 넣는다)
+     ② 이 주소를 직접 연 화면   ③ 게시판용 PDF (tools/build_guide_pdf.sh)
+     그림은 macOS 화면을 본떠 직접 그린 것이다 (실제 화면 갈무리나 Apple 아이콘을 쓰지 않는다). -->
+<style>
+  body { margin:0; background:#fff; color:#16181d; font:15px/1.6 Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; -webkit-font-smoothing:antialiased; }
+  body > .guide { max-width:860px; margin:0 auto; padding:48px 32px 64px; }
+  @page { size:A4; margin:14mm 12mm; }
+  @media print { body > .guide { padding:0; max-width:none; } }
+</style>
+<style id="gcss">
+  .guide { --g-ink:#16181d; --g-sub:#5d626e; --g-faint:#8b909b; --g-line:#e6e8ec; --g-teal:#0b7f92; color:var(--g-ink); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .guide * { box-sizing:border-box; }
+  .guide .g-eyebrow { font-size:12px; font-weight:600; letter-spacing:.12em; color:var(--g-teal); }
+  .guide h1 { margin:6px 0 10px; font-size:28px; line-height:1.3; font-weight:700; letter-spacing:-.02em; }
+  .guide .g-lead { margin:0; color:var(--g-sub); font-size:15px; max-width:640px; }
+  .guide .g-why { margin:22px 0 0; padding:14px 18px; border-radius:12px; background:#eef8f9; color:#0a5f6d; font-size:13.5px; line-height:1.65; }
+  .guide .g-why b { font-weight:700; }
+  .guide ol.g-steps { list-style:none; margin:28px 0 0; padding:0; }
+  .guide .g-step { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:28px; align-items:center; padding:26px 0; border-top:1px solid var(--g-line); break-inside:avoid; page-break-inside:avoid; }
+  .guide .g-num { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:var(--g-ink); color:#fff; font-size:13px; font-weight:700; }
+  .guide .g-step h2 { margin:12px 0 6px; font-size:18px; line-height:1.4; font-weight:700; letter-spacing:-.01em; }
+  .guide .g-step p { margin:0; color:var(--g-sub); font-size:14px; line-height:1.7; }
+  .guide .g-step p + p { margin-top:6px; }
+  .guide .g-step p.g-tip { color:var(--g-faint); font-size:13px; }
+  .guide kbd { display:inline-block; padding:1px 8px; border-radius:6px; background:#f1f2f4; border:1px solid #e1e3e8; color:var(--g-ink); font:inherit; font-size:13px; font-weight:600; white-space:nowrap; }
+  .guide .g-foot { margin-top:8px; padding-top:20px; border-top:1px solid var(--g-line); color:var(--g-faint); font-size:13px; line-height:1.7; }
+
+  /* ── 그림: macOS 화면을 본뜬 것 ── */
+  .guide .g-shot { background:#eceef1; border-radius:16px; padding:22px; display:flex; align-items:center; justify-content:center; min-height:210px; }
+  .guide .g-alert { width:230px; background:#f4f4f5; border-radius:14px; padding:20px 16px 14px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.18), 0 0 0 .5px rgba(0,0,0,.12); }
+  .guide .g-ico { width:44px; height:44px; margin:0 auto 12px; border-radius:11px; background:linear-gradient(160deg,#9aa0a8,#5f656e); position:relative; }
+  .guide .g-ico::after { content:"!"; position:absolute; right:-6px; bottom:-5px; width:20px; height:20px; border-radius:50%; background:#f5b301; color:#fff; font-size:13px; font-weight:800; line-height:20px; }
+  .guide .g-alert b { display:block; font-size:12.5px; font-weight:700; line-height:1.4; }
+  .guide .g-alert span { display:block; margin-top:6px; font-size:10.5px; line-height:1.5; color:#4b4f57; }
+  .guide .g-btns { display:flex; gap:8px; margin-top:14px; }
+  .guide .g-btn { flex:1; height:28px; border-radius:7px; background:#dcdde0; color:#16181d; font-size:11.5px; font-weight:600; display:flex; align-items:center; justify-content:center; position:relative; }
+  .guide .g-btn.blue { background:#1a73f0; color:#fff; }
+  .guide .g-pick { outline:2.5px solid #e5484d; outline-offset:3px; }
+  .guide .g-pick::before { content:"여기"; position:absolute; top:-27px; left:50%; transform:translateX(-50%); padding:1px 8px; border-radius:9px; background:#e5484d; color:#fff; font-size:10.5px; font-weight:700; white-space:nowrap; }
+
+  .guide .g-btns { margin-bottom:22px; }
+  .guide .g-btns .g-pick::before { top:auto; bottom:-27px; }
+  .guide .g-dmg { width:240px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.16), 0 0 0 .5px rgba(0,0,0,.12); }
+  .guide .g-bar { height:26px; background:#e9eaec; display:flex; align-items:center; gap:5px; padding:0 10px; font-size:10.5px; color:#4b4f57; }
+  .guide .g-bar i { width:8px; height:8px; border-radius:50%; background:#c9ccd1; }
+  .guide .g-bar em { font-style:normal; margin-left:8px; font-weight:600; }
+  .guide .g-files { display:flex; justify-content:center; gap:26px; padding:22px 12px 18px; }
+  .guide .g-file { text-align:center; font-size:10.5px; color:#16181d; position:relative; }
+  .guide .g-app { width:52px; height:52px; margin:0 auto 7px; border-radius:13px; background:linear-gradient(140deg,#0e8fa3,#0b6078); display:flex; align-items:center; justify-content:center; }
+  .guide .g-app::before { content:""; width:28px; height:20px; border-radius:6px; background:#fff; }
+  .guide .g-txt { width:40px; height:52px; margin:0 auto 7px; border-radius:5px; background:#fff; border:1px solid #d5d8de; }
+  .guide .g-file.sel span { background:#1a73f0; color:#fff; border-radius:4px; padding:1px 5px; }
+
+  .guide .g-set { width:286px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.16), 0 0 0 .5px rgba(0,0,0,.12); display:flex; font-size:10.5px; }
+  .guide .g-side { width:92px; background:#eeeff1; padding:10px 6px; }
+  .guide .g-side div { padding:4px 6px; border-radius:5px; color:#3c4048; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .guide .g-side div.on { background:#1a73f0; color:#fff; font-weight:600; }
+  .guide .g-main { flex:1; padding:10px 10px 14px; min-width:0; }
+  .guide .g-main > b { display:block; font-size:11.5px; margin-bottom:8px; }
+  .guide .g-row { border:1px solid #e3e5e9; border-radius:7px; padding:7px 8px; color:#3c4048; margin-top:6px; }
+  .guide .g-row.dim { color:#a3a7af; }
+  .guide .g-sec { margin:10px 0 0; font-weight:700; font-size:10.5px; }
+  .guide .g-row.hit { display:flex; align-items:center; gap:6px; margin-top:6px; padding-top:22px; }
+  .guide .g-row.hit span { flex:1; line-height:1.4; }
+  .guide .g-row.hit .g-btn { flex:none; height:22px; padding:0 8px; background:#fff; border:1px solid #cfd2d8; font-size:10.5px; }
+
+  .guide .g-done { width:230px; background:#fff; border-radius:14px; padding:18px 16px; box-shadow:0 10px 30px rgba(0,0,0,.16), 0 0 0 .5px rgba(0,0,0,.12); text-align:center; }
+  .guide .g-done b { display:block; font-size:12.5px; }
+  .guide .g-done span { display:block; margin-top:6px; font-size:10.5px; line-height:1.5; color:#4b4f57; }
+
+  @media (max-width:720px) { .guide .g-step { grid-template-columns:1fr; gap:16px; } }
+  @media print { .guide .g-step { padding:18px 0; } .guide .g-shot { min-height:180px; padding:26px 18px 16px; } }
+</style>
+</head>
+<body>
+<main class="guide" id="guide">
+  <div class="g-eyebrow">MAC · 설치 안내</div>
+  <h1>Mac에서 테마를 처음 적용하는 방법</h1>
+  <p class="g-lead">받은 설치 파일을 처음 열면 macOS가 한 번 막습니다. 아래 순서대로 「그래도 열기」를 눌러 주면 테마가 적용됩니다. 1~2분이면 끝납니다.</p>
+  <p class="g-why"><b>왜 경고가 뜨나요?</b> 「다우메신저 테마」는 사내에서 만든 앱으로, 아직 Apple의 확인(공증)을 받지 않았습니다. macOS는 이런 앱을 처음 열 때 사용자에게 한 번 더 확인합니다. 이 앱은 설치된 다우메신저를 고치지 않으며, 비밀번호를 묻거나 저장하지 않습니다.</p>
+
+  <ol class="g-steps">
+    <li class="g-step">
+      <div>
+        <span class="g-num">1</span>
+        <h2>받은 파일을 열고 앱을 실행합니다</h2>
+        <p>테마 라이브러리에서 <kbd>Mac용 설치 파일 받기</kbd>를 눌러 받은 <b>dmg 파일</b>을 두 번 눌러 엽니다. 열린 창에서 <kbd>다우메신저 테마</kbd> 앱을 두 번 눌러 실행합니다.</p>
+      </div>
+      <div class="g-shot"><div class="g-dmg">
+        <div class="g-bar"><i></i><i></i><i></i><em>다우메신저 테마</em></div>
+        <div class="g-files">
+          <div class="g-file sel g-pick" style="outline-offset:6px;border-radius:8px"><div class="g-app"></div><span>다우메신저 테마</span></div>
+          <div class="g-file"><div class="g-txt"></div><span>먼저 읽어 주세요</span></div>
+        </div>
+      </div></div>
+    </li>
+
+    <li class="g-step">
+      <div>
+        <span class="g-num">2</span>
+        <h2>경고 창이 뜨면 「완료」를 누릅니다</h2>
+        <p>"‘다우메신저 테마’을(를) 열지 않음"이라는 창이 뜹니다. 정상입니다. <kbd>완료</kbd>를 눌러 창을 닫습니다.</p>
+        <p class="g-tip">「휴지통으로 이동」 버튼이 함께 보이면 누르지 마세요.</p>
+      </div>
+      <div class="g-shot"><div class="g-alert">
+        <div class="g-ico"></div>
+        <b>‘다우메신저 테마’을(를) 열지 않음</b>
+        <span>Apple은 ‘다우메신저 테마’에 … 악성 코드가 없음을 확인할 수 없습니다.</span>
+        <div class="g-btns"><div class="g-btn blue g-pick">완료</div></div>
+      </div></div>
+    </li>
+
+    <li class="g-step">
+      <div>
+        <span class="g-num">3</span>
+        <h2>시스템 설정에서 「그래도 열기」를 누릅니다</h2>
+        <p>화면 맨 왼쪽 위의 사과 모양 메뉴 → <kbd>시스템 설정</kbd> → <kbd>개인정보 보호 및 보안</kbd>으로 들어가 맨 아래로 내립니다.</p>
+        <p><b>보안</b> 항목의 "Mac을 보호하기 위해 ‘다우메신저 테마’을(를) 차단했습니다." 옆에 있는 <kbd>그래도 열기</kbd>를 누릅니다.</p>
+        <p class="g-tip">이 문구는 2번의 경고 창을 본 뒤 약 1시간 동안만 보입니다. 안 보이면 1번부터 다시 해 주세요.</p>
+      </div>
+      <div class="g-shot"><div class="g-set">
+        <div class="g-side"><div>알림</div><div>집중 모드</div><div class="on">개인정보 보호 및 보안</div><div>Touch ID 및 암호</div><div>사용자 및 그룹</div></div>
+        <div class="g-main">
+          <b>개인정보 보호 및 보안</b>
+          <div class="g-row dim">분석 및 향상</div>
+          <div class="g-sec">보안</div>
+          <div class="g-row hit"><span>‘다우메신저 테마’을(를) 차단했습니다.</span><div class="g-btn g-pick">그래도 열기</div></div>
+        </div>
+      </div></div>
+    </li>
+
+    <li class="g-step">
+      <div>
+        <span class="g-num">4</span>
+        <h2>한 번 더 「그래도 열기」를 누릅니다</h2>
+        <p>"‘다우메신저 테마’을(를) 열겠습니까?" 창에서 <kbd>그래도 열기</kbd>를 누릅니다.</p>
+        <p>이어서 Mac이 <b>Touch ID 또는 Mac 로그인 암호</b>를 물을 수 있습니다. macOS가 본인 확인을 위해 묻는 것으로, 테마 앱에는 전달되지 않습니다.</p>
+      </div>
+      <div class="g-shot"><div class="g-alert">
+        <div class="g-ico"></div>
+        <b>‘다우메신저 테마’을(를) 열겠습니까?</b>
+        <span>신뢰할 수 있는 출처에서 제공된 것인지 확실하지 않다면 열지 마십시오.</span>
+        <div class="g-btns"><div class="g-btn">완료</div><div class="g-btn blue g-pick">그래도 열기</div></div>
+      </div></div>
+    </li>
+
+    <li class="g-step">
+      <div>
+        <span class="g-num">5</span>
+        <h2>다우메신저를 다시 시작하면 끝입니다</h2>
+        <p>다우메신저가 켜져 있으면 다시 시작할지 묻습니다. 쓰던 글이 있으면 먼저 보낸 뒤 <kbd>다시 시작</kbd>을 누릅니다. 메신저가 다시 켜지고, 로그인 창이 나오면 평소처럼 로그인합니다. 로그인하면 테마가 적용되어 있습니다.</p>
+        <p class="g-tip">원래 모습으로 돌아가려면 메신저의 「테마」 버튼에서 「메신저 기본」을 고르면 됩니다.</p>
+      </div>
+      <div class="g-shot"><div class="g-done">
+        <b>다우메신저 테마</b>
+        <span>테마를 적용하려면 다우메신저를 다시 시작해야 합니다.</span>
+        <div class="g-btns"><div class="g-btn">취소</div><div class="g-btn blue g-pick">다시 시작</div></div>
+      </div></div>
+    </li>
+  </ol>
+
+  <p class="g-foot">테마는 「다우메신저 테마」 앱으로 메신저를 켰을 때 적용됩니다. 앱은 사용자 홈의 응용 프로그램(Applications) 폴더에도 복사되니, 다음부터는 그 앱으로 다우메신저를 켜 주세요. 그 앱을 처음 열 때 같은 경고가 한 번 더 뜨면 3~4번을 한 번 더 해 주시면 됩니다.<br>그림은 이해를 돕기 위해 실제 화면을 단순하게 그린 것으로, macOS 버전에 따라 모양이 조금 다를 수 있습니다.</p>
+</main>
+</body>
+</html>
