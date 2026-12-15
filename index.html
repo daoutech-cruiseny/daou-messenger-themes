@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-static data-dmg="https://gitea.daou.co.kr/cruiseny/daou-messenger-themes/releases/download/v1.0.0/DaouMessengerTheme-{pack}.dmg">
+<html lang="ko" data-static data-dmg="https://gitea.daou.co.kr/cruiseny/daou-messenger-themes/releases/download/v1.0.1/DaouMessengerTheme-{pack}.dmg" data-request="https://gitea.daou.co.kr/cruiseny/daou-messenger-themes/issues/new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -196,7 +196,7 @@
   .dl-note button.link { margin-left:6px; font-size:inherit; color:var(--teal); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
   .foot .wrap .spacer { flex:1; }
   /* 보기 전용 정적 페이지: 등록 · 댓글 · 집계 숫자를 감춘다 */
-  html[data-static] #openNew, html[data-static] [data-new], html[data-static] #dCmTitle, html[data-static] .hstats { display:none !important; }
+  html[data-static] #dCmTitle, html[data-static] .hstats, html[data-static] #regPerson, html[data-static] .reg-foot .check { display:none !important; }
   #guideDlg { width:min(900px, calc(100vw - 32px)); }
   #guideDlg .dlg-in { position:relative; }
   #guideDlg .g-close { position:absolute; top:20px; right:20px; }
@@ -401,7 +401,7 @@
         <label class="f">테마 이름<input type="text" name="name" maxlength="30" placeholder="예: 라운드 로즈" required></label>
         <label class="f">설명<textarea name="desc" maxlength="200" placeholder="어떤 테마인지, 확인한 메신저 버전은 무엇인지 적어 주세요."></textarea></label>
       </section>
-      <section>
+      <section id="regPerson">
         <div class="step"><i>3</i>등록하는 사람</div>
         <div class="two">
           <label class="f">이름 (실명)<input type="text" name="author" maxlength="20" autocomplete="off" required></label>

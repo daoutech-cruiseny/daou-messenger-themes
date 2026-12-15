@@ -19,7 +19,8 @@
   function toast(text) { var t = $('toast'); t.textContent = text; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 3200); }
   // 보기 전용 정적 페이지(<html data-static>, tools/build_site.py 가 만든다): 서버 없이 data/ 아래 파일만 읽는다.
   // 테마 등록 · 댓글은 없고, 받기 버튼은 data-dmg 에 적힌 주소의 설치 파일로 이어진다.
-  var STATIC = document.documentElement.hasAttribute('data-static'), DMG = document.documentElement.getAttribute('data-dmg') || '';
+  var STATIC = document.documentElement.hasAttribute('data-static'), DMG = document.documentElement.getAttribute('data-dmg') || '',
+      REQUEST = document.documentElement.getAttribute('data-request') || '';
   async function staticApi(method, url) {
     var m;
     if (method === 'GET' && url === '/hub/me') return { platform: /Windows/i.test(navigator.userAgent) ? 'windows' : 'mac' };
@@ -360,6 +361,11 @@
     if (myPlatform) showPlatform('이 PC는 ' + PC[myPlatform] + '입니다. ' + LABEL[myPlatform] + ' 테마로 등록됩니다.');
     else showPlatform('Windows 또는 Mac PC에서만 등록할 수 있습니다.', true);
     $('submit').disabled = !myPlatform;
+    if (STATIC) {   // 보기 전용 페이지: 파일 검사와 미리보기까지만 여기서 하고, 등록은 사내 저장소에 요청 글로 남긴다
+      $('submit').textContent = '등록 요청하기'; $('submit').disabled = false;
+      form.author.required = false; form.empNo.required = false;
+      $('fileHint').textContent = '모양(CSS)만 담긴 파일이어야 합니다. 파일은 이 화면에서 검사와 미리보기만 하고 어디로도 보내지 않습니다.';
+    }
     dlg.showModal();
   }
   function openEdit(t) {
@@ -415,6 +421,12 @@
     e.preventDefault(); msg.textContent = '';
     var hasFile = !form.file.disabled && !!form.file.files[0];
     if (!form.name.value.trim()) return void (msg.textContent = '테마 이름을 적어 주세요.');
+    if (STATIC) {
+      if (!hasFile || !picked) return void (msg.textContent = '테마 파일을 골라 주세요.');
+      var text = '테마 이름: ' + form.name.value.trim() + '\n소개: ' + form.desc.value.trim() + '\n\n(여기에 .dmtheme.json 파일을 끌어다 첨부해 주세요)';
+      window.open(REQUEST + '?title=' + encodeURIComponent('[테마 등록] ' + form.name.value.trim()) + '&body=' + encodeURIComponent(text), '_blank', 'noopener');
+      return void (msg.textContent = '사내 저장소의 등록 요청 화면을 열었습니다. 그 화면에 테마 파일을 첨부해 올려 주세요. (사내망 · gitea 로그인 필요)');
+    }
     var p = who(form, msg); if (!p) return;
     if (!editing && !hasFile) return void (msg.textContent = '테마 파일을 골라 주세요.');
     if (hasFile && !picked) return void (msg.textContent = '테마 파일을 다시 골라 주세요.');
