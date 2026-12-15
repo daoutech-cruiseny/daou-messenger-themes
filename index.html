@@ -39,6 +39,10 @@
   /* ── 한 페이지짜리 서비스 구성: 내비게이션 → 히어로 → 수치 띠 → 테마 목록 → 이용 방법 → 바닥글 ── */
   .nav { position:sticky; top:0; z-index:6; background:rgba(255,255,255,.88); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .2s; }
   .nav.scrolled { border-bottom-color:var(--line); }
+  .notice { background:#f1fafb; border-top:1px solid #d5ebee; border-bottom:1px solid #d5ebee; }
+  .notice .wrap { display:flex; align-items:baseline; gap:12px; padding-top:11px; padding-bottom:11px; font-size:14px; line-height:1.5; color:#2b3038; }
+  .notice b { flex:none; font-size:12px; font-weight:700; color:var(--teal); letter-spacing:.02em; }
+  .notice strong { font-weight:700; color:var(--teal-d); }
   .nav .wrap { display:flex; align-items:center; gap:28px; height:64px; }
   .brand { display:flex; align-items:center; gap:10px; font-size:18px; letter-spacing:-.02em; color:var(--ink); text-decoration:none; }
   .brand b { font-weight:800; color:var(--teal); }
@@ -312,6 +316,8 @@
   <span class="sp"></span>
   <button class="primary" id="openNew">＋ 테마 등록</button>
 </div></nav>
+
+<div class="notice" role="note"><div class="wrap"><b>공지</b><span>예전 판(v1.0.0 · v1.0.1)은 메신저를 껐다 켜면 테마와 방 사진이 유지되지 않습니다. 아래에서 <strong>v1.0.3</strong>을 새로 받아 한 번 실행해 주세요.</span></div></div>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
